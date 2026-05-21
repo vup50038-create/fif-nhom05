@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FashionHub - Admin</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/admin.css">
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+
+<body>
+
+    <div class="container-fluid">
+        <div class="row">
+
+            <!-- SIDEBAR -->
+            <div class="col-12 col-md-3 col-lg-2 sidebar p-4 shadow">
+
+                <h2 class="logo text-white mb-5">FashionHub</h2>
+
+                <div class="menu">
+                    <a href="#" class="active">
+                        <i class="fa-solid fa-shirt"></i> Products
+                    </a>
+
+                    <a href="index.html">
+                        <i class="fa-solid fa-shop"></i> Back to Shop
+                    </a>
+                </div>
+
+            </div>
+
+            <!-- MAIN -->
+            <div class="col-12 col-md-9 col-lg-10 p-4">
+
+                <!-- NAVBAR -->
+                <nav class="navbar bg-white rounded-4 shadow-sm p-3 mb-4">
+                    <div class="container-fluid d-flex justify-content-between">
+
+                        <h4 class="fw-bold">Product Management</h4>
+
+                        <div class="d-flex align-items-center gap-2">
+                            <span>Admin</span>
+                            <div class="admin-avatar">
+                                <i class="fa-solid fa-user"></i>
+                            </div>
+                        </div>
+
+                    </div>
+                </nav>
+
+                <!-- LOADING -->
+                <div id="loading" class="text-center my-3 d-none">
+                    <div class="spinner-border text-dark"></div>
+                </div>
+
+                <!-- TABLE -->
+                <div class="card shadow-sm border-0">
+                    <div class="card-body">
+
+                        <div class="d-flex justify-content-between mb-3">
+                            <h4>Product List</h4>
+
+                            <button class="btn btn-dark" data-bs-toggle="modal" data-bs-target="#productModal">
+                                <i class="fa fa-plus"></i> Add Product
+                            </button>
+                        </div>
+
+                        <table class="table align-middle">
+                            <thead class="table-dark">
+                                <tr>
+                                    <th>Image</th>
+                                    <th>Name</th>
+                                    <th>Price</th>
+                                    <th>Category</th>
+                                    <th>Stock</th>
+                                    <th>Created</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="productList"></tbody>
+                        </table>
+
+                        <!-- PAGINATION -->
+                        <nav class="mt-3">
+                            <ul class="pagination justify-content-center" id="pagination"></ul>
+                        </nav>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL -->
+    <div class="modal fade" id="productModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h5 id="modalTitle">Add Product</h5>
+                    <button class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body">
+
+                    <div class="row g-2">
+
+                        <div class="col-12">
+                            <input id="nameInput" class="form-control" placeholder="Name">
+                            <small id="nameError" class="text-danger"></small>
+                        </div>
+
+                        <div class="col-12">
+                            <input id="priceInput" class="form-control" type="number" placeholder="Price">
+                            <small id="priceError" class="text-danger"></small>
+                        </div>
+
+                        <div class="col-12">
+                            <select id="categoryInput" class="form-select"></select>
+                            <small id="categoryError" class="text-danger"></small>
+                        </div>
+
+                        <div class="col-12">
+                            <input id="imageInput" class="form-control" placeholder="Image URL">
+                            <small id="imageError" class="text-danger"></small>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button id="saveBtn" class="btn btn-dark">Save</button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST (BẮT BUỘC THÊM) -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+        <div id="successToast" class="toast text-bg-success">
+            <div class="toast-body">
+                Action success!
+            </div>
+        </div>
+    </div>
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- IMPORTANT: MODULE -->
+    <script type="module" src="js/admin.js"></script>
+
+</body>
+
+</html>
